@@ -7,14 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q navigateur-prive.zip
+      - run: unzip -q ./*.zip
+      - name: Mettre à jour les versions
+        run: |
+          sed -i 's/8\.7\.3/8.9.1/' navigateur-prive/android/build.gradle.kts
+          sed -i 's/compileSdk = 35/compileSdk = 36/' navigateur-prive/android/app/build.gradle.kts
+          echo "android.suppressUnsupportedCompileSdk=36" >> navigateur-prive/android/gradle.properties
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.11.1"
       - run: gradle -p navigateur-prive/android assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
